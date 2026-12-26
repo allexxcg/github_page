@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut90 - 90 天塑身計畫</title>
+<meta name="description" content="Cut90 用你的飲食和體重記錄，每週校正熱量攝取目標，幫你真正達到熱量赤字。">
+<link rel="canonical" href="https://www.allexxzhang.com/">
+<link rel="icon" href="/cut90/img/icon.png">
+<link rel="apple-touch-icon" href="/cut90/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.allexxzhang.com/">
+<meta property="og:title" content="Cut90 - 90 天塑身計畫">
+<meta property="og:description" content="用你的飲食和體重記錄，每週校正熱量攝取目標，幫你真正達到熱量赤字。">
+<meta property="og:image" content="https://www.allexxzhang.com/cut90/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #1a1a1a;
+    --muted: #6e7075;
+    --bg: #ffffff;
+    --band: #e6e7e9;
+    --rule: #cfd1d4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ecedee;
+      --muted: #9a9da2;
+      --bg: #121314;
+      --band: #1c1d1f;
+      --rule: #2c2e31;
+    }
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC",
+                 "Microsoft JhengHei", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p { margin: 0; text-wrap: balance; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--muted); outline-offset: 4px; border-radius: 8px; }
+  .nb { white-space: nowrap; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  .brand { display: flex; align-items: center; gap: 0.75rem; padding-top: 1.5rem; font-size: 1.25rem; font-weight: 700; }
+  .brand img { width: 44px; border-radius: 10px; }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3rem; padding-top: 2rem; padding-bottom: 5rem; }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.2; font-weight: 800; }
+  .lead { margin-top: 1.5rem; max-width: 30rem; font-size: 1.1875rem; color: var(--muted); }
+  .hero .phone { width: min(100%, 330px); margin: 0 auto; }
+
+  .stores { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+  .stores a img { height: 54px; width: auto; }
+  .beta {
+    display: flex; align-items: center; height: 54px; padding: 0 1.125rem;
+    border: 1px solid var(--ink); border-radius: 9px;
+    font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+
+  .band { background: var(--band); padding: 5.5rem 0; }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5rem 2rem; text-align: center; }
+  h2 { font-size: 1.5rem; line-height: 1.35; font-weight: 700; }
+  .features p { margin: 0.5rem auto 1.75rem; max-width: 17rem; min-height: 3.5em; color: var(--muted); font-size: 1rem; }
+  .features p span { display: inline-block; }
+  .features img { width: min(100%, 270px); margin: 0 auto; }
+
+  .join { padding-top: 5.5rem; }
+  .join > p { margin-top: 0.5rem; max-width: 36rem; color: var(--muted); }
+  .join ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .join li { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .join h3 { font-size: 1.1875rem; line-height: 1.4; }
+  .join li p { margin: 0.5rem 0 1.25rem; color: var(--muted); font-size: 1rem; }
+  .join .beta { align-self: flex-start; margin-top: auto; }
+
+  .more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; padding-top: 5.5rem; padding-bottom: 5.5rem; }
+  .more p { margin-top: 0.5rem; color: var(--muted); max-width: 30rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9375rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; }
+  footer nav a { padding: 0.5rem 0; color: var(--ink); }
+  .legal { font-size: 0.8125rem; text-wrap: wrap; }
+
+  @media (max-width: 1000px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 2.5rem; padding-bottom: 4rem; }
+    .hero .phone { width: 280px; }
+    .stores { gap: 0.5rem; }
+    .band { padding: 4rem 0; }
+    .join { padding-top: 4rem; }
+    .join ol { grid-template-columns: 1fr; }
+    .more { grid-template-columns: 1fr; gap: 2.25rem; padding-top: 4rem; padding-bottom: 4rem; }
+  }
+  @media (max-width: 560px) {
+    .features { grid-template-columns: 1fr; gap: 4rem; }
+    .features p { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand"><img src="/cut90/img/icon.png" width="44" height="44" alt="">Cut90</div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>乖乖飲控<br>卻沒瘦？</h1>
+      <p class="lead">Cut90 用你的飲食和體重記錄，每週校正你的<span class="nb">熱量攝取目標</span>，幫你在 90 天裡真正達到<span class="nb">熱量赤字</span>。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/tw/app/id6842341620"><img src="/cut90/img/app-store.svg" width="147" height="54" alt="在 App Store 下載"></a>
+        <a class="beta" href="#android">Android 封閉測試</a>
+      </div>
+    </div>
+    <img class="phone" src="/cut90/img/calibrate.webp" width="640" height="1304" alt="歷程頁：第 6 次校正，熱量目標 2,020 kcal，附上平均攝取、每週減少和建議">
+  </section>
+
+  <section class="band">
+    <div class="wrap features">
+      <div>
+        <h2>不再熱量吃到爆表</h2>
+        <p><span>每週熱量預算，</span><span>讓你隨時知道還能吃多少</span></p>
+        <img loading="lazy" src="/cut90/img/budget.webp" width="640" height="1304" alt="總覽頁：本週還剩 464 kcal，和每天攝取的長條圖">
+      </div>
+      <div>
+        <h2>想吃什麼先排看看</h2>
+        <p><span>預排飲食，</span><span>讓你吃得更有規畫</span></p>
+        <img loading="lazy" src="/cut90/img/plan.webp" width="640" height="1304" alt="記錄頁：已經吃的和預排的食物，照時間排列">
+      </div>
+      <div>
+        <h2>看見每公斤的進步</h2>
+        <p><span>塑身進度追蹤，</span><span>讓你持續保持前進動力</span></p>
+        <img loading="lazy" src="/cut90/img/progress.webp" width="640" height="1304" alt="總覽頁：計畫進度，距離目標 69.5 kg 還差 2.8 kg">
+      </div>
+      <div>
+        <h2>掌握每餐營養貢獻</h2>
+        <p><span>越記越有感，</span><span>抓出那些隱藏的熱量炸彈</span></p>
+        <img loading="lazy" src="/cut90/img/nutrition.webp" width="640" height="1304" alt="餐盤頁：這一餐佔每日熱量、蛋白質、脂肪、碳水目標的比例">
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Play 正式上架後：刪掉這一段，上面的「Android 封閉測試」換成官方徽章，連到
+       https://play.google.com/store/apps/details?id=com.allexx.cut90 -->
+  <section class="wrap join" id="android">
+    <h2>加入 Android 封閉測試</h2>
+    <p>兩個步驟都要用<span class="nb">同一個</span> Google 帳號，也就是你手機 Play 商店登入的那一個。<span class="nb">限台灣的 Google Play 帳號。</span></p>
+    <ol>
+      <li>
+        <h3>1. 加入 Google 群組</h3>
+        <p>要先加入群組，下一步的測試頁才打得開。</p>
+        <a class="beta" href="https://groups.google.com/g/cut90-close-beta-testing">加入群組</a>
+      </li>
+      <li>
+        <h3>2. 成為測試人員並安裝</h3>
+        <p>打開測試頁，按「成為測試人員」，再點頁面上的 Google Play 連結安裝。</p>
+        <a class="beta" href="https://play.google.com/apps/testing/com.allexx.cut90">打開測試頁</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap more">
+    <div>
+      <h2>拍照或描述，AI 幫你估</h2>
+      <p>不用一項一項查，AI 會估算熱量、<span class="nb">蛋白質</span>、脂肪和碳水，記錄前還能修改份量。</p>
+    </div>
+    <div>
+      <h2>不用註冊，沒有廣告</h2>
+      <p>飲食和體重記錄只存在你的<span class="nb">手機裡</span>，隨時可以匯出備份。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="/cut90/support/">支援</a>
+      <a href="/cut90/privacy/">隱私權政策</a>
+      <a href="/cut90/terms/">使用條款</a>
+      <a href="mailto:support@allexxzhang.com">support@allexxzhang.com</a>
+    </nav>
+    <p class="legal">Cut90 的熱量和營養數字都是估算值，不是醫療建議。改變飲食或運動前，請先諮詢醫師或營養師。</p>
+  </div>
+</footer>
+
+</body>
+</html>
