@@ -73,16 +73,13 @@
   .features p span { display: inline-block; }
   .features img { width: min(100%, 270px); margin: 0 auto; }
 
-  .join { padding-top: 5.5rem; }
+  .join { padding-top: 5.5rem; padding-bottom: 5.5rem; }
   .join > p { margin-top: 0.5rem; max-width: 36rem; color: var(--muted); }
   .join ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
   .join li { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
   .join h3 { font-size: 1.1875rem; line-height: 1.4; }
   .join li p { margin: 0.5rem 0 1.25rem; color: var(--muted); font-size: 1rem; }
   .join .beta { align-self: flex-start; margin-top: auto; }
-
-  .more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; padding-top: 5.5rem; padding-bottom: 5.5rem; }
-  .more p { margin-top: 0.5rem; color: var(--muted); max-width: 30rem; }
 
   footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9375rem; }
   footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; }
@@ -97,9 +94,8 @@
     .hero .phone { width: 280px; }
     .stores { gap: 0.5rem; }
     .band { padding: 4rem 0; }
-    .join { padding-top: 4rem; }
+    .join { padding-top: 4rem; padding-bottom: 4rem; }
     .join ol { grid-template-columns: 1fr; }
-    .more { grid-template-columns: 1fr; gap: 2.25rem; padding-top: 4rem; padding-bottom: 4rem; }
   }
   @media (max-width: 560px) {
     .features { grid-template-columns: 1fr; gap: 4rem; }
@@ -116,8 +112,8 @@
 <main>
   <section class="wrap hero">
     <div>
-      <h1>乖乖飲控<br>卻沒瘦？</h1>
-      <p class="lead">Cut90 用你的飲食和體重記錄，每週校正你的<span class="nb">熱量攝取目標</span>，幫你在 90 天裡真正達到<span class="nb">熱量赤字</span>。</p>
+      <h1>乖乖飲控<br>卻還是沒瘦？</h1>
+      <p class="lead">Cut90 用你的飲食和體重記錄，每週為你校正<span class="nb">熱量攝取目標</span>，幫你在 90 天裡真正達到<span class="nb">熱量赤字</span>。</p>
       <div class="stores">
         <a href="https://apps.apple.com/tw/app/id6842341620"><img src="/cut90/img/app-store.svg" width="147" height="54" alt="在 App Store 下載"></a>
         <a class="beta" href="#android">Android 封閉測試</a>
@@ -155,30 +151,19 @@
        https://play.google.com/store/apps/details?id=com.allexx.cut90 -->
   <section class="wrap join" id="android">
     <h2>加入 Android 封閉測試</h2>
-    <p>兩個步驟都要用<span class="nb">同一個</span> Google 帳號，也就是你手機 Play 商店登入的那一個。<span class="nb">限台灣的 Google Play 帳號。</span></p>
+    <p>請使用你登入 Play 商店的 Google 帳號</p>
     <ol>
       <li>
         <h3>1. 加入 Google 群組</h3>
-        <p>要先加入群組，下一步的測試頁才打得開。</p>
+        <p>點擊下方按鈕 → 按上方<span class="nb">「加入群組」</span>→ 按<span class="nb">「加入群組」。</span></p>
         <a class="beta" href="https://groups.google.com/g/cut90-close-beta-testing">加入群組</a>
       </li>
       <li>
         <h3>2. 成為測試人員並安裝</h3>
-        <p>打開測試頁，按「成為測試人員」，再點頁面上的 Google Play 連結安裝。</p>
+        <p>點擊下方按鈕 → 按「成為測試人員」→ 點擊頁面上的 Google Play 連結安裝。</p>
         <a class="beta" href="https://play.google.com/apps/testing/com.allexx.cut90">打開測試頁</a>
       </li>
     </ol>
-  </section>
-
-  <section class="wrap more">
-    <div>
-      <h2>拍照或描述，AI 幫你估</h2>
-      <p>不用一項一項查，AI 會估算熱量、<span class="nb">蛋白質</span>、脂肪和碳水，記錄前還能修改份量。</p>
-    </div>
-    <div>
-      <h2>不用註冊，沒有廣告</h2>
-      <p>飲食和體重記錄只存在你的<span class="nb">手機裡</span>，隨時可以匯出備份。</p>
-    </div>
   </section>
 </main>
 
@@ -188,7 +173,7 @@
       <a href="/cut90/support/">支援</a>
       <a href="/cut90/privacy/">隱私權政策</a>
       <a href="/cut90/terms/">使用條款</a>
-      <a href="mailto:support@allexxzhang.com">support@allexxzhang.com</a>
+      <a href="mailto:support@allexxzhang.com">意見回饋</a>
     </nav>
     <p class="legal">Cut90 的熱量和營養數字都是估算值，不是醫療建議。改變飲食或運動前，請先諮詢醫師或營養師。</p>
   </div>
