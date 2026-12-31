@@ -21,7 +21,7 @@
     close: 40.96, flip: 42.2, end: 43.2, total: 44.85,   // 合成 Cut、切開翻成 90、出現最後的字
   };
   const DICE = .645, LINE = [DICE - .5, 0, 0, 0], ANG = [-18, 18, -18, 18].map(a => a * Math.PI / 180), INK = '#111', GRAY = '#dcdcdc', PAPER = '#fff', SPIN = 40;   // 盤子每秒轉幾度，從頭到尾固定
-  const C3 = THREE3D, stage = $('.stage'), up = $('.half.up'), dn = $('.half.dn'), blade = $('.blade'), gap = $('.gap'), get = $('#get'), again = $('#again'), dishes = $$('.dish');
+  const C3 = THREE3D, stage = $('.stage'), up = $('.half.up'), dn = $('.half.dn'), blade = $('.blade'), gap = $('.gap'), get = $('#get'), dishes = $$('.dish');
   const S = Object.fromEntries(['c1', 'c2', 'c3'].map(i => [i, document.getElementById(i)]));
 
   // ---------- 在猜、四個功能的畫面，各做兩份，換場時一份往上、一份往下 ----------
@@ -42,7 +42,7 @@
   const lays = LAY.map((l, i) => $$(`.lay[data-i="${i}"]`).map(el => ({ el, h: $$('h2', el)[0], ask: $$('.ask', el), ln: $$('.ln', el), focus: $$('.focus', el)[0], num: $$('.focus b', el), corner: $$('.focus i', el), kcal: $$('.focus span', el)[0], week: $$('.focus em', el)[0], plan: $$('.plan', el)[0], budget: $$('.budget', el)[0], goal: $$('.goal', el)[0], goals: $$('.goal .left', el), say: $$('.plan h2 span, .budget h2 span, .goal h2 span', el), left: $$('.left', el)[0], food: $$('.fd', el), card: $$('.card', el).map(e => ({ e, tm: $$('.tm', e)[0], kc: $$('.tm span', e)[0], nm: $$('.nm', e)[0], svg: $$('svg', e)[0], dot: $$('circle', e)[0], path: $$('path', e)[0] })) })));
   // 疊放順序：畫面 → 裂縫的字 → 兩半底色 → 立體物件 → 字、食物、刀光、下載
   [['.lays', 0], ['.gap', 1], ['.half.up', 2], ['.half.dn', 2], ['.stage > canvas', 3]].forEach(([q, z]) => { $(q).style.zIndex = z; }); $('.lays').style.position = 'absolute'; $('.lays').style.inset = 0;
-  for (const e of [S.c1, S.c2, S.c3, get, again]) e.style.zIndex = 5;
+  for (const e of [S.c1, S.c2, S.c3, get]) e.style.zIndex = 5;
   dishes.forEach(d => { d.style.zIndex = 4; }); $('.under').style.zIndex = 3; blade.style.zIndex = 7;
 
   // 四拍，每拍一盤食物（九樣排成一圈）配一段字：[食物, 字分幾行, 字的大小（盤子直徑的倍數）]
@@ -314,7 +314,6 @@
     if (want >= 0) { const n = sceneAt(u); if (n >= want) want = -1; else if (n === LAST) rate = 2.5; else if (settled(n)) leave(n); else rate = 5; }   // 還在換場就先快轉完
     u = Math.min(T.total, u + dt * rate); if (u >= T.total && playing) { reset(); lock(false); }
   }
-  function play() { scrollTo(0, 0); reset(); u = 0; lock(true); }
 
   // 手指、滾輪、鍵盤：滑一下換一幕
   let ty = null, wheelAt = 0;
@@ -326,7 +325,6 @@
     e.preventDefault(); if (!e.repeat) go(d);
   });
   get.addEventListener('click', () => { reset(); u = Math.max(u, T.end); lock(false); });      // 跳過：直接到最後的 90 和商店按鈕
-  again.addEventListener('click', play);
   $('.badges a[href="#android"]')?.addEventListener('click', e => { e.preventDefault(); $('#android').scrollIntoView({ behavior: CALM ? 'auto' : 'smooth' }); });
   addEventListener('resize', size);
 
@@ -337,7 +335,7 @@
     requestAnimationFrame(tick);
   }
   history.scrollRestoration = 'manual';
-  // 從 /#android 進來的人直接看封測步驟；手機設定「減少動態效果」的人直接看最後的 90，想看再按重播
+  // 從 /#android 進來的人直接看封測步驟；手機設定「減少動態效果」的人直接看最後的 90，不播動畫
   if (location.hash === '#android' || CALM) { u = T.total; lock(false); } else { scrollTo(0, 0); lock(true); }
   size(); requestAnimationFrame(tick);
   const plated = Promise.all($$('img', meals[0][0]).map(i => i.decode().catch(() => 0)));
