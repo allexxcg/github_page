@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cut90 - 90 天塑身計畫</title>
 <meta name="description" content="Cut90 用你的飲食和體重記錄，每週校正熱量攝取目標，幫你真正達到熱量赤字。">
 <link rel="canonical" href="https://www.allexxzhang.com/">
@@ -14,139 +14,159 @@
 <meta property="og:description" content="用你的飲食和體重記錄，每週校正熱量攝取目標，幫你真正達到熱量赤字。">
 <meta property="og:image" content="https://www.allexxzhang.com/cut90/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="cut90/home/font-tc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cut90/home/font-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cut90/home/three.min.js" as="script">
 <style>
-  :root {
-    color-scheme: light dark;
-    --ink: #1a1a1a;
-    --muted: #6e7075;
-    --bg: #ffffff;
-    --band: #e6e7e9;
-    --rule: #cfd1d4;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #ecedee;
-      --muted: #9a9da2;
-      --bg: #121314;
-      --band: #1c1d1f;
-      --rule: #2c2e31;
-    }
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC",
-                 "Microsoft JhengHei", sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    color: var(--ink);
-    background: var(--bg);
-    -webkit-text-size-adjust: 100%;
-  }
-  img { display: block; max-width: 100%; height: auto; }
-  h1, h2, h3, p { margin: 0; text-wrap: balance; }
-  a { color: inherit; }
-  a:focus-visible { outline: 3px solid var(--muted); outline-offset: 4px; border-radius: 8px; }
-  .nb { white-space: nowrap; }
-  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+/* 標題字型只留這一頁用到的字。改文案後有新字，用 https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&text=新的全部文字 重新下載 */
+@font-face { font-family: "Cut Latin"; font-weight: 700 900; font-display: block; src: url(cut90/home/font-latin.woff2) format("woff2"); }
+@font-face { font-family: "Cut TC"; font-weight: 700 900; font-display: block; src: url(cut90/home/font-tc.woff2) format("woff2"); }
+:root { --ink: #111; --s: clamp(56px, min(6vw, 10vh), 92px); --s2: clamp(50px, min(5.2vw, 9vh), 80px); }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { color-scheme: dark; }
+html.playing { overflow: hidden; touch-action: none; overscroll-behavior: none; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: var(--ink); font: 700 16px/1.4 "Cut Latin", "Cut TC", "PingFang TC", "Microsoft JhengHei", sans-serif; overflow-x: clip; }
+img { display: block; }
+.nb { display: inline-block; white-space: nowrap; }
+.stage { position: relative; width: 100vw; height: 100vh; height: 100svh; overflow: hidden; }
+.stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-  .brand { display: flex; align-items: center; gap: 0.75rem; padding-top: 1.5rem; font-size: 1.25rem; font-weight: 700; }
-  .brand img { width: 44px; border-radius: 10px; }
+/* 兩半底色，四邊各多出 200px，錯開時才不會露白 */
+.half { position: absolute; inset: -200px; background: var(--ink); will-change: transform; }
 
-  .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3rem; padding-top: 2rem; padding-bottom: 5rem; }
-  h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.2; font-weight: 800; }
-  .lead { margin-top: 1.5rem; max-width: 30rem; font-size: 1.1875rem; color: var(--muted); }
-  .hero .phone { width: min(100%, 330px); margin: 0 auto; }
+/* 大字：上半句貼在盤子（或 90）上面，下半句貼在下面 */
+.say { position: absolute; left: 16px; right: 16px; color: #fff; text-align: center; font-weight: 900; line-height: 1.16; letter-spacing: -.01em; font-size: var(--s); white-space: nowrap; pointer-events: none; will-change: transform, opacity; }
+.say.t { bottom: calc(50% + var(--g)); }
+.say.b { top: calc(50% + var(--g)); }
+.say.two { font-size: var(--s2); }
+.say.wrap { white-space: normal; }
+@media (max-width: 760px) { :root { --s: min(14.9vw, 84px); --s2: min(12.7vw, 74px); } }
+.gap { position: absolute; left: 0; right: 0; top: 50%; color: var(--ink); text-align: center; font-weight: 900; font-size: var(--gf); line-height: 1.08; white-space: nowrap; will-change: transform, opacity; }
+@media (max-width: 760px) { .gap span { display: block; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .stores { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
-  .stores a img { height: 54px; width: auto; }
-  .beta {
-    display: flex; align-items: center; height: 54px; padding: 0 1.125rem;
-    border: 1px solid var(--ink); border-radius: 9px;
-    font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap;
-  }
+/* 三個功能＋體重計 */
+.lay { position: absolute; inset: 0; overflow: hidden; }
+.lay h2 { position: absolute; left: 16px; right: 16px; top: 9.5vh; text-align: center; font-weight: 900; line-height: 1.22; letter-spacing: -.01em; font-size: clamp(37px, 4.2vw, 64px); }
+.lay h2.ask { top: 13%; font-size: min(17vw, 9.6vh); line-height: 1.2; white-space: nowrap; will-change: transform; }
+@media (min-width: 761px) { .lay h2.ask { font-size: min(7vw, 11.5vh); top: 9%; } }
+/* 校正的第一句跟開場一樣：只有字、放中間、一樣大 */
+.lay[data-i="1"] h2.ask { left: 0; right: 0; top: 50%; translate: 0 -50%; font-size: min(18.5vw, 17vh); line-height: 1.55; }
+.lay[data-i="1"] h2.ask + .ask { top: 25%; translate: none; line-height: 1.2; }
+.ln { position: absolute; left: 0; right: 0; translate: 0 -50%; font-size: min(26vw, 13vh); will-change: transform, filter; }
+.ln:nth-child(3) { font-size: min(18.4vw, 13vh); }
+.ln:nth-child(4) { font-size: min(15.4vw, 13vh); }
+@media (min-width: 761px) { .lay[data-i="1"] h2.ask + .ask { top: 17%; } .ln:nth-child(1) { font-size: 16vh; } }
 
-  .band { background: var(--band); padding: 5.5rem 0; }
-  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5rem 2rem; text-align: center; }
-  h2 { font-size: 1.5rem; line-height: 1.35; font-weight: 700; }
-  .features p { margin: 0.5rem auto 1.75rem; max-width: 17rem; min-height: 3.5em; color: var(--muted); font-size: 1rem; }
-  .features p span { display: inline-block; }
-  .features img { width: min(100%, 270px); margin: 0 auto; }
+/* 校正：四個角的對焦框，--c＝手機寬的百分之一 */
+.focus { position: absolute; left: 50%; top: 58%; width: calc(var(--c) * 97); height: calc(var(--c) * 84); font-weight: 900; will-change: transform; }
+.focus b { position: absolute; left: 50%; top: 50%; font-size: calc(var(--c) * 36); font-weight: 900; line-height: 1; white-space: nowrap; will-change: transform, filter; }
+.focus span { position: absolute; left: 0; right: 0; bottom: calc(var(--c) * 2.5); text-align: center; font-size: calc(var(--c) * 7.6); line-height: 1.2; }
+.focus em { position: absolute; left: 0; right: 0; top: calc(100% + var(--c) * 5); text-align: center; font-style: normal; font-size: calc(var(--c) * 7.6); line-height: 1.2; }
+.focus i { position: absolute; width: calc(var(--c) * 12); height: calc(var(--c) * 12); border: 0 solid #fff; --b: calc(var(--c) * 1.4); }
+.focus i:nth-child(1) { left: 0; top: 0; border-width: var(--b) 0 0 var(--b); } .focus i:nth-child(2) { right: 0; top: 0; border-width: var(--b) var(--b) 0 0; } .focus i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 var(--b) var(--b); } .focus i:nth-child(4) { right: 0; bottom: 0; border-width: 0 var(--b) var(--b) 0; }
 
-  .join { padding-top: 5.5rem; padding-bottom: 5.5rem; }
-  .join > p { margin-top: 0.5rem; max-width: 36rem; color: var(--muted); }
-  .join ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
-  .join li { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
-  .join h3 { font-size: 1.1875rem; line-height: 1.4; }
-  .join li p { margin: 0.5rem 0 1.25rem; color: var(--muted); font-size: 1rem; }
-  .join .beta { align-self: flex-start; margin-top: auto; }
+/* 先排：--p * n 是手機寬的百分之幾 */
+.plan, .budget, .goal { position: absolute; inset: 0; font-weight: 900; }
+.lay .plan h2, .lay .budget h2, .lay .goal h2 { left: 0; right: 0; top: 14.5%; font-size: calc(var(--p) * 21); line-height: 1.2; z-index: 4; }
+.plan h2 span, .budget h2 span, .goal h2 span { position: absolute; left: 0; right: 0; translate: 0 -50%; white-space: nowrap; }
+.plan h2 span:nth-child(3) { font-size: calc(var(--p) * 24); }
+.card { position: absolute; left: 50%; top: 50%; z-index: 1; width: calc(var(--p) * 92); height: calc(var(--p) * 23); margin: calc(var(--p) * -11.5) 0 0 calc(var(--p) * -46); border-radius: calc(var(--p) * 6.5); background: rgb(255 255 255 / var(--a, .5)); box-shadow: 0 calc(var(--p) * 1.6) calc(var(--p) * 5) rgb(0 0 0 / calc(var(--a, .5) * .28 - .12)); }
+.card.bad { z-index: 2; }
+.card p { position: absolute; left: calc(var(--p) * 29.5); white-space: nowrap; line-height: 1.15; transform-origin: 0 50%; }
+.card .nm { top: calc(var(--p) * 2.9); font-size: calc(var(--p) * 9); }
+.card .tm { top: calc(var(--p) * 14.7); font-size: calc(var(--p) * 4.5); font-weight: 700; color: #6b6b6b; }
+.card svg { position: absolute; right: calc(var(--p) * 5); top: calc(var(--p) * 5.75); width: calc(var(--p) * 11.5); height: calc(var(--p) * 11.5); overflow: visible; }
+.fd { position: absolute; left: 50%; top: 50%; z-index: 3; width: calc(var(--p) * 25); height: calc(var(--p) * 25); margin: calc(var(--p) * -12.5) 0 0 calc(var(--p) * -12.5); }
+.fd img { position: relative; width: 100%; height: 100%; }
+.fd i { position: absolute; inset: 16% -6% -10% 2%; background: radial-gradient(closest-side, rgb(30 20 10 / .36), rgb(30 20 10 / .18) 55%, transparent); }
+.left { position: absolute; left: 0; right: 0; top: 87%; translate: 0 -50%; text-align: center; white-space: nowrap; line-height: 1; font-size: calc(var(--p) * 22); font-variant-numeric: tabular-nums; }
+.left small { font-size: .4em; }
+.budget h2 span { font-size: calc(var(--p) * 18.4); }
+.budget h2 span:nth-child(2) { font-size: calc(var(--p) * 26); }
+.budget h2 span:nth-child(3) { font-size: calc(var(--p) * 15.4); }
+.goal h2 span { font-size: calc(var(--p) * 22); }
+@media (max-width: 760px) { .lay .plan h2, .lay .budget h2, .lay .goal h2 { top: max(14.5%, calc(62px + var(--p) * 13.2)); } }
+.budget .left, .goal .left { top: 88.5%; font-size: calc(var(--p) * 17.5); }
+.budget .left span, .goal .left span { margin-left: .1em; }
+@media (min-width: 761px) { .lay .plan h2, .lay .budget h2, .lay .goal h2 { top: 11.5%; } }
 
-  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9375rem; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1rem; }
-  footer nav a { padding: 0.5rem 0; color: var(--ink); }
-  .legal { font-size: 0.8125rem; text-wrap: wrap; }
+/* 開場的盤子和字 */
+.dish, .under { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.shade, .plate { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; }
+.shade { background: #000; opacity: .45; filter: blur(calc(var(--d) * .035)); transform: translateY(5%) scale(.97); }
+.plate { background: radial-gradient(closest-side, #faf7f3 0 70%, #f3eee9 85%, #ddd5cd 89.5%, #f6f3ef 91.5%, #fffefc 95%, #ece6e0 98.8%, #cdc4bc 100%); }
+.course { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
+.course img { position: absolute; translate: -50% -50%; scale: var(--z, 1); filter: drop-shadow(0 0 calc(var(--d) * .010) rgb(70 38 14 / .42)); }
+.word { position: absolute; left: 0; right: 0; top: 50%; color: var(--ink); text-align: center; font-weight: 900; line-height: 1.14; letter-spacing: -.01em; white-space: nowrap; will-change: transform, opacity; }
+.word.first { line-height: 1.55; }
+.under .word { color: #fff; }
+.blade { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 6px; margin: -3px 0 0 -130vmax; opacity: 0; pointer-events: none; }
 
-  @media (max-width: 1000px) {
-    .features { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 700px) {
-    .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 2.5rem; padding-bottom: 4rem; }
-    .hero .phone { width: 280px; }
-    .stores { gap: 0.5rem; }
-    .band { padding: 4rem 0; }
-    .join { padding-top: 4rem; padding-bottom: 4rem; }
-    .join ol { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .features { grid-template-columns: 1fr; gap: 4rem; }
-    .features p { min-height: 0; }
-  }
+.badges { position: absolute; left: 0; right: 0; top: calc(50% + var(--g) + var(--s2) * 1.16 + 26px); display: flex; justify-content: center; gap: 12px; }
+.badges a { border-radius: 8px; }
+.badges img { height: 48px; width: auto; }
+.get { all: unset; position: absolute; right: 16px; top: max(14px, env(safe-area-inset-top)); min-height: 44px; padding: 0 20px; display: grid; place-items: center; border-radius: 99px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 900; cursor: pointer; box-sizing: border-box; box-shadow: 0 0 0 1px rgb(255 255 255 / .22); }
+
+.get { transition: background .12s, color .12s; }
+.get.inv { background: #fff; color: var(--ink); }
+.again { left: 16px; right: auto; width: 44px; padding: 0; }
+.again svg { width: 22px; height: 22px; }
+.get:focus-visible, .badges a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 761px) and (max-height: 480px) { :root { --s2: 34px; } .badges { top: calc(50% + var(--g) + 50px); } }   /* 手機橫放 */
+/* 播完往下滑：封閉測試、頁尾 */
+.after { color: #fff; background: var(--ink); }
+.wrap { max-width: 62rem; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.join { padding-top: 88px; padding-bottom: 88px; }
+.join h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 900; line-height: 1.2; letter-spacing: -.01em; }
+.join > p { margin-top: 16px; color: #b4b4b4; }
+.join strong { color: #fff; }
+.join ol { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 48px 0 0; padding: 0; list-style: none; }
+.join li { display: flex; flex-direction: column; border-top: 2px solid #fff; padding-top: 20px; }
+.join h3 { font-size: 20px; font-weight: 900; line-height: 1.4; }
+
+.after p, .after h2 { text-wrap: balance; }
+.join li p { margin: 8px 0 24px; color: #b4b4b4; }
+.go { display: inline-flex; align-items: center; align-self: flex-start; min-height: 48px; margin-top: auto; padding: 0 24px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 900; text-decoration: none; }
+footer { border-top: 1px solid #333; padding: 32px 0 48px; color: #a0a0a0; font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 12px; }
+footer nav a { padding: 10px 0; color: #fff; text-decoration: none; }
+footer nav a:hover { text-decoration: underline; }
+.legal { font-size: 13px; }
+.after a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (max-width: 700px) { .join { padding-top: 64px; padding-bottom: 64px; } .join ol { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
-<header class="wrap">
-  <div class="brand"><img src="/cut90/img/icon.png" width="44" height="44" alt="">Cut90</div>
-</header>
-
 <main>
-  <section class="wrap hero">
-    <div>
-      <h1>乖乖飲控<br>卻還是沒瘦？</h1>
-      <p class="lead">Cut90 用你的飲食和體重記錄，每週為你校正<span class="nb">熱量攝取目標</span>，幫你在 90 天裡真正達到<span class="nb">熱量赤字</span>。</p>
-      <div class="stores">
-        <a href="https://apps.apple.com/tw/app/id6842341620"><img src="/cut90/img/app-store.svg" width="147" height="54" alt="在 App Store 下載"></a>
-        <a href="#android"><img src="/cut90/img/google-play.png" width="182" height="54" alt="Google Play：加入 Android 封閉測試"></a>
-      </div>
+  <div class="stage">
+    <div class="lays"></div>
+    <div class="gap"><span>你需要</span><span>熱量赤字</span></div>
+    <div class="half up"></div>
+    <div class="half dn"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="under" aria-hidden="true"></div>
+    <div class="dish up" aria-hidden="true"></div>
+    <div class="dish dn" aria-hidden="true"></div>
+    <h1 class="sr">認真飲控 卻還是沒瘦</h1>
+    <p class="sr">吃得乾淨 規律運動 不等於會瘦</p>
+    <h2>
+      <span class="say t two" id="c1">給自己 90 天</span>
+      <span class="say b two" id="c2">真正開始瘦下來</span>
+    </h2>
+    <div class="badges" id="c3">
+      <a href="https://apps.apple.com/tw/app/id6842341620"><img src="cut90/img/app-store.svg" alt="在 App Store 下載"></a>
+      <a href="#android"><img src="cut90/img/google-play.png" alt="Google Play：加入 Android 封閉測試"></a>
     </div>
-    <img class="phone" src="/cut90/img/budget.webp" width="640" height="1304" alt="總覽頁：本週還剩 464 kcal，和每天攝取的長條圖">
-  </section>
+    <div class="blade"></div>
+    <button class="get again" id="again" type="button" aria-label="重播"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
+    <button class="get" id="get" type="button">下載</button>
+  </div>
+</main>
 
-  <section class="band">
-    <div class="wrap features">
-      <div>
-        <h2>想吃什麼先排看看</h2>
-        <p><span>預排飲食，</span><span>讓你吃得更有規畫</span></p>
-        <img loading="lazy" src="/cut90/img/plan.webp" width="640" height="1304" alt="記錄頁：已經吃的和預排的食物，照時間排列">
-      </div>
-      <div>
-        <h2>看見每公斤的進步</h2>
-        <p><span>塑身進度追蹤，</span><span>讓你持續保持前進動力</span></p>
-        <img loading="lazy" src="/cut90/img/progress.webp" width="640" height="1304" alt="總覽頁：計畫進度，距離目標 69.5 kg 還差 2.8 kg">
-      </div>
-      <div>
-        <h2>掌握每餐營養貢獻</h2>
-        <p><span>越記越有感，</span><span>抓出那些隱藏的熱量炸彈</span></p>
-        <img loading="lazy" src="/cut90/img/nutrition.webp" width="640" height="1304" alt="餐盤頁：這一餐佔每日熱量、蛋白質、脂肪、碳水目標的比例">
-      </div>
-      <div>
-        <h2>真正達到熱量赤字</h2>
-        <p><span>每週校正數據，</span><span>給你最個人化的熱量目標</span></p>
-        <img loading="lazy" src="/cut90/img/calibrate.webp" width="640" height="1304" alt="歷程頁：第 6 次校正，熱量目標 2,020 kcal，附上平均攝取、每週減少和建議">
-      </div>
-    </div>
-  </section>
-
+<div class="after">
   <!-- Google Play 正式上架後：刪掉這一段，上面的 Google Play 徽章改連到
        https://play.google.com/store/apps/details?id=com.allexx.cut90 -->
   <section class="wrap join" id="android">
@@ -156,16 +176,15 @@
       <li>
         <h3>1. 加入 Google 群組</h3>
         <p>點擊下方按鈕 → 按上方<span class="nb">「加入群組」</span>→ 按<span class="nb">「加入群組」。</span></p>
-        <a class="beta" href="https://groups.google.com/g/cut90-close-beta-testing/about" target="_blank" rel="noopener">加入群組</a>
+        <a class="go" href="https://groups.google.com/g/cut90-close-beta-testing/about" target="_blank" rel="noopener">加入群組</a>
       </li>
       <li>
         <h3>2. 成為測試人員並安裝</h3>
         <p>點擊下方按鈕 → 按「成為測試人員」→ 點擊頁面上的 Google Play 連結安裝。</p>
-        <a class="beta" href="https://play.google.com/apps/testing/com.allexx.cut90" target="_blank" rel="noopener">打開測試頁</a>
+        <a class="go" href="https://play.google.com/apps/testing/com.allexx.cut90" target="_blank" rel="noopener">打開測試頁</a>
       </li>
     </ol>
   </section>
-</main>
 
 <footer>
   <div class="wrap">
@@ -178,6 +197,9 @@
     <p class="legal">Cut90 的熱量和營養數字都是估算值，不是醫療建議。改變飲食或運動前，請先諮詢醫師或營養師。</p>
   </div>
 </footer>
-
+</div>
+<script src="cut90/home/glyph.js"></script>
+<script src="cut90/home/three-scene.js"></script>
+<script src="cut90/home/cut.js"></script>
 </body>
 </html>
